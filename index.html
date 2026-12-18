@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Marvel Wiki Now · personagens, criadores e por onde começar a ler</title>
+    <meta name="description"
+        content="Wiki de fã sobre personagens e quadrinhos da Marvel: fichas dos heróis, leituras essenciais, criadores, trilhas de leitura e um guia de 1939 até hoje. Projeto de estudo de front-end.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#111113">
+    <!-- prévia ao compartilhar (LinkedIn, WhatsApp etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Marvel Wiki Now">
+    <meta property="og:title" content="Marvel Wiki Now · heróis, equipes, sagas e por onde começar a ler">
+    <meta property="og:description" content="Wiki de fã com fases de cada herói, equipes, sagas, vilões e trilhas de leitura. Projeto de estudo de front-end.">
+    <meta property="og:url" content="https://joaopmattos.github.io/wiki-marvel/">
+    <meta property="og:image" content="https://joaopmattos.github.io/wiki-marvel/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Marvel Wiki Now, com os Vingadores reunidos ao fundo">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        /* aplica o tema salvo antes de pintar a tela, sem piscar */
+        (function () {
+            var q = /[?&]tema=(claro|escuro)/.exec(location.search);
+            document.documentElement.dataset.tema = (q && q[1]) || localStorage.getItem('mwn-tema') || 'escuro';
+        })();
+    </script>
+</head>
+
+<body class="pg-home">
+    <!--icones-->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></symbol>
+        <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-cima" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-mascara" viewBox="0 0 24 24"><path d="M12 3c-5 0-8 3.6-8 8.6C4 17 7.6 21 12 21s8-4 8-9.4C20 6.6 17 3 12 3Zm-5.6 8.2c1.7-.9 3.4-.6 4.4 1.3-1.9.8-3.6.4-4.4-1.3Zm11.2 0c-.8 1.7-2.5 2.1-4.4 1.3 1-1.9 2.7-2.2 4.4-1.3Z" fill="currentColor"/></symbol>
+        <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Zm16 0c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-caneta" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L9 20H4v-5L14.5 4.5Zm-2 2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-trilha" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-pergunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.2" fill="currentColor"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5c0 .3-.2.5-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5V11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></symbol>
+        <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    </svg>
+    <!--/icones-->
+
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <!--topo-->
+    <header class="topo" id="topo">
+        <div class="topo-inner">
+            <a href="#inicio" class="marca" aria-label="Marvel Wiki Now, início">
+                <img src="img/logo-160.webp" width="160" height="118" alt="">
+                <span class="marca-nome">Wiki <b>Now</b></span>
+            </a>
+
+            <nav class="menu" id="menu" aria-label="Principal">
+                <a href="#personagens" data-sec="personagens" class="menu-destaque">Personagens</a>
+                <a href="#equipes" data-sec="equipes">Equipes</a>
+                <a href="#sagas" data-sec="sagas">Sagas</a>
+                <a href="#criadores" data-sec="criadores">Criadores</a>
+                <a href="#comecar" data-sec="comecar">Por onde começar</a>
+                <a href="#guia" data-sec="guia">Guia</a>
+                <a href="#duvidas" data-sec="duvidas">Dúvidas</a>
+                <a href="#comecar" class="btn btn-solid btn-pulse menu-cta">Começar a ler</a>
+            </nav>
+
+            <div class="topo-acoes">
+                <a href="#buscar" class="btn-ico" data-buscar aria-label="Buscar personagem">
+                    <svg aria-hidden="true"><use href="#i-busca"/></svg>
+                </a>
+                <button type="button" class="btn-ico" data-tema aria-label="Alternar tema claro e escuro">
+                    <svg class="ic-lua" aria-hidden="true"><use href="#i-lua"/></svg>
+                    <svg class="ic-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+                </button>
+                <a href="#comecar" class="btn btn-solid btn-pulse topo-cta">Começar a ler</a>
+                <button type="button" class="btn-menu" id="btn-menu" aria-controls="menu" aria-expanded="false"
+                    aria-label="Abrir menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+    <!--/topo-->
+
+    <main id="conteudo">
+        <!-- ===== INÍCIO ===== -->
+        <section class="hero sec-escura" id="inicio">
+            <div class="hero-inner">
+                <div class="hero-texto">
+                    <span class="eyebrow">Wiki de fã · de 1939 até hoje</span>
+                    <h1>Conheça os heróis da Marvel e descubra <em>por onde começar a ler</em></h1>
+                    <p class="hero-sub">As fases de cada herói em ordem, o que ler em cada uma, as grandes sagas, as equipes
+                        e uma lista de leitura que guarda o que você já leu.</p>
+                    <div class="hero-acoes">
+                        <a href="#personagens" class="btn btn-solid btn-pulse">Ver personagens</a>
+                        <a href="#comecar" class="btn btn-ghost">Por onde começar</a>
+                    </div>
+                    <ul class="hero-numeros">
+                        <li><strong data-conta="12">12</strong><span>heróis</span></li>
+                        <li><strong data-conta="83">83</strong><span>fases para ler</span></li>
+                        <li><strong data-conta="3">3</strong><span>equipes</span></li>
+                        <li><strong data-conta="8">8</strong><span>grandes sagas</span></li>
+                    </ul>
+                </div>
+
+                <div class="carrossel" aria-roledescription="carrossel" aria-label="Destaques">
+                    <div class="slides" id="slides"></div>
+                    <button type="button" class="car-seta prev" aria-label="Slide anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+                    <button type="button" class="car-seta next" aria-label="Próximo slide"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+                    <div class="dots" id="dots" role="tablist" aria-label="Escolher slide"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SOBRE ===== -->
+        <section class="secao sec-clara" id="sobre">
+            <div class="sobre">
+                <div class="sobre-texto" data-reveal>
+                    <span class="eyebrow">Marvel Comics Studio</span>
+                    <h2 class="titulo">Mais de 80 anos de histórias, organizados para você</h2>
+                    <p class="sub">A Marvel nasceu em 1939 como Timely Comics. De lá para cá foram milhares de revistas, e
+                        é fácil se perder. Esta wiki junta o essencial em um só lugar.</p>
+                    <ul class="check-lista">
+                        <li>As fases de cada herói em ordem, com autores e o que ler</li>
+                        <li>Vilões principais e três leituras essenciais por herói</li>
+                        <li>Equipes, grandes sagas e os quadrinhos por trás dos filmes</li>
+                        <li>Uma lista de leitura que marca o que você já leu</li>
+                    </ul>
+                </div>
+                <figure class="sobre-img" data-reveal>
+                    <img src="img/personagens-800.webp" srcset="img/personagens-800.webp 800w, img/personagens-1400.webp 1400w"
+                        sizes="(max-width: 992px) 92vw, 560px" width="1400" height="855" loading="lazy"
+                        alt="Ilustração com dezenas de heróis da Marvel reunidos">
+                </figure>
+            </div>
+            <div class="recursos">
+                <a href="#personagens" class="recurso" data-reveal>
+                    <span class="recurso-ico"><svg aria-hidden="true"><use href="#i-mascara"/></svg></span>
+                    <h3>Fases de cada herói</h3>
+                    <p>Do primeiro número aos dias de hoje, com o que ler em cada fase.</p>
+                    <span class="recurso-link">Ver personagens</span>
+                </a>
+                <a href="#sagas" class="recurso" data-reveal>
+                    <span class="recurso-ico"><svg aria-hidden="true"><use href="#i-caneta"/></svg></span>
+                    <h3>Grandes sagas</h3>
+                    <p>Os eventos que juntaram todo mundo, de Guerras Secretas à Guerra dos Reinos.</p>
+                    <span class="recurso-link">Ver sagas</span>
+                </a>
+                <a href="#comecar" class="recurso" data-reveal>
+                    <span class="recurso-ico"><svg aria-hidden="true"><use href="#i-trilha"/></svg></span>
+                    <h3>Trilhas de leitura</h3>
+                    <p>Responda três perguntas e receba quatro histórias em ordem para o seu perfil.</p>
+                    <span class="recurso-link">Fazer o quiz</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== PERSONAGENS ===== -->
+        <section class="secao sec-padrao" id="personagens">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Personagens</span>
+                <h2 class="titulo">Escolha um herói e veja as fases dele</h2>
+                <p class="sub">Busque um herói, uma equipe, uma saga ou um vilão, e filtre por era. Cada ficha traz as fases em ordem.</p>
+            </div>
+            <div class="ferramentas" id="buscar">
+                <form class="busca" role="search" id="form-busca">
+                    <label class="sr" for="busca">Buscar heróis, equipes, sagas e vilões</label>
+                    <svg aria-hidden="true"><use href="#i-busca"/></svg>
+                    <input id="busca" type="search" placeholder="Buscar: Logan, Venom, Guerra Civil, X-Men..." autocomplete="off">
+                </form>
+                <div class="filtros" role="group" aria-label="Filtrar por grupo">
+                    <button type="button" class="chip ativo" data-grupo="todos" aria-pressed="true">Todos</button>
+                    <button type="button" class="chip" data-grupo="vingadores" aria-pressed="false">Vingadores</button>
+                    <button type="button" class="chip" data-grupo="rua" aria-pressed="false">Heróis de rua</button>
+                    <button type="button" class="chip" data-grupo="especiais" aria-pressed="false">Mutantes e místicos</button>
+                </div>
+                <div class="filtros filtros-era" role="group" aria-label="Filtrar por era">
+                    <span class="filtros-rotulo">Era</span>
+                    <button type="button" class="chip chip-era ativo" data-era="todas" aria-pressed="true">Todas</button>
+                    <button type="button" class="chip chip-era" data-era="classica" aria-pressed="false">Clássica <small>até 1985</small></button>
+                    <button type="button" class="chip chip-era" data-era="moderna" aria-pressed="false">Moderna <small>1986 em diante</small></button>
+                </div>
+            </div>
+            <p class="contagem" id="contagem" aria-live="polite"></p>
+            <ul class="grade" id="grade"></ul>
+            <p class="vazio" id="vazio" hidden>Nenhum personagem encontrado. Tente outro nome.</p>
+            <div class="achados" id="achados" hidden>
+                <h3 class="achados-titulo" id="achados-titulo">Também encontrado</h3>
+                <ul class="achados-lista" id="achados-lista"></ul>
+                <button type="button" class="btn btn-linha achados-mais" id="achados-mais" hidden>Ver mais resultados</button>
+            </div>
+            <div class="minha-lista" id="minha-lista" data-reveal></div>
+        </section>
+
+        <!-- ===== EQUIPES ===== -->
+        <section class="secao sec-escura" id="equipes">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Equipes</span>
+                <h2 class="titulo">Quando um herói só não basta</h2>
+                <p class="sub">As três equipes mais importantes da editora, com formação, fases e o que ler.</p>
+            </div>
+            <div class="equipes" id="lista-equipes"></div>
+        </section>
+
+        <!-- ===== SAGAS ===== -->
+        <section class="secao sec-clara" id="sagas">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Grandes sagas</span>
+                <h2 class="titulo">Os eventos que juntaram todo mundo</h2>
+                <p class="sub">Histórias que mudaram o universo inteiro de uma vez. Leia depois de conhecer alguns heróis.</p>
+            </div>
+            <ol class="sagas" id="lista-sagas"></ol>
+        </section>
+
+        <!-- ===== DO QUADRINHO PARA A TELA ===== -->
+        <section class="secao sec-padrao" id="telas">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Do quadrinho para a tela</span>
+                <h2 class="titulo">Viu o filme? Leia a história original</h2>
+                <p class="sub">Os quadrinhos que inspiraram filmes e séries. Quase sempre a versão impressa vai mais longe.</p>
+            </div>
+            <ul class="telas" id="lista-telas"></ul>
+        </section>
+
+        <!-- ===== CRIADORES ===== -->
+        <section class="secao sec-vermelha" id="criadores">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Criadores</span>
+                <h2 class="titulo">Quem criou quem</h2>
+                <p class="sub">Roteiristas e desenhistas que definiram a Marvel, com as obras que valem a leitura.</p>
+            </div>
+            <div class="criadores" id="lista-criadores"></div>
+        </section>
+
+        <!-- ===== POR ONDE COMEÇAR ===== -->
+        <section class="secao sec-clara" id="comecar">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Por onde começar</span>
+                <h2 class="titulo">Três perguntas e a sua trilha está pronta</h2>
+                <p class="sub">Responda o quiz ou escolha o perfil direto nas abas. Cada trilha tem quatro histórias em ordem.</p>
+            </div>
+            <div class="quiz" id="quiz" data-reveal></div>
+            <div class="trilha-abas" role="tablist" aria-label="Escolher trilha" id="trilha-abas"></div>
+            <div class="trilhas" id="trilhas"></div>
+        </section>
+
+        <!-- ===== GUIA DE LEITURA ===== -->
+        <section class="secao sec-escura sec-guia" id="guia">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Guia de leitura</span>
+                <h2 class="titulo">Os marcos da editora, em ordem</h2>
+                <p class="sub">Da primeira revista de 1939 à Guerra Civil, os momentos que ajudam a entender cada fase.</p>
+            </div>
+            <ol class="linha" id="linha"></ol>
+        </section>
+
+        <!-- ===== DÚVIDAS ===== -->
+        <section class="secao sec-padrao" id="duvidas">
+            <div class="secao-head" data-reveal>
+                <span class="eyebrow">Dúvidas</span>
+                <h2 class="titulo">Perguntas de quem está começando</h2>
+            </div>
+            <div class="faq" id="faq"></div>
+            <div class="cta-box" data-reveal>
+                <div>
+                    <h3>Pronto para a primeira leitura?</h3>
+                    <p>Faça o quiz, escolha uma trilha e marque o que já leu.</p>
+                </div>
+                <a href="#comecar" class="btn btn-claro btn-pulse">Fazer o quiz</a>
+            </div>
+        </section>
+    </main>
+
+    <!--rodape-->
+    <footer class="rodape" id="contato">
+        <div class="rodape-inner">
+            <a href="#inicio" class="marca rodape-marca" aria-label="Marvel Wiki Now, início">
+                <img src="img/logo-160.webp" width="160" height="118" alt="" loading="lazy">
+                <span class="marca-nome">Wiki <b>Now</b></span>
+            </a>
+            <nav class="rodape-links" aria-label="Rodapé">
+                <a href="#personagens">Personagens</a>
+                <a href="#equipes">Equipes</a>
+                <a href="#sagas">Sagas</a>
+                <a href="#telas">Na tela</a>
+                <a href="#criadores">Criadores</a>
+                <a href="#comecar">Por onde começar</a>
+                <a href="#guia">Guia</a>
+                <a href="#duvidas">Dúvidas</a>
+            </nav>
+            <div class="redes">
+                <a href="https://github.com/JoaoPmattos" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+                <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                <a href="https://joaopmattos.github.io/Portfolio-V2/" target="_blank" rel="noopener" aria-label="Portfólio"><svg aria-hidden="true"><use href="#i-web"/></svg></a>
+            </div>
+            <p class="rodape-autor">Elaborado por João Pedro</p>
+            <p class="aviso-legal">Projeto de fã e de estudo de front-end, sem fins comerciais e sem vínculo com a Marvel.
+                Personagens, nomes e imagens pertencem aos seus donos. Arte dos heróis: Marvel (marvel.com).</p>
+        </div>
+    </footer>
+
+    <nav class="barra-cel" aria-label="Atalhos">
+        <a href="#inicio"><svg aria-hidden="true"><use href="#i-casa"/></svg>Início</a>
+        <a href="#buscar" data-buscar><svg aria-hidden="true"><use href="#i-busca"/></svg>Buscar</a>
+        <a href="#personagens"><svg aria-hidden="true"><use href="#i-mascara"/></svg>Heróis</a>
+        <a href="#comecar"><svg aria-hidden="true"><use href="#i-trilha"/></svg>Começar</a>
+    </nav>
+
+    <a href="#topo" class="topo-btn" id="topo-btn" aria-label="Voltar ao topo"><svg aria-hidden="true"><use href="#i-cima"/></svg></a>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!--/rodape-->
+
+    <!-- ficha rápida do personagem -->
+    <dialog class="ficha" id="ficha" aria-labelledby="ficha-nome">
+        <button type="button" class="ficha-fechar" id="ficha-fechar" aria-label="Fechar">&times;</button>
+        <div class="ficha-conteudo" id="ficha-conteudo"></div>
+        <div class="ficha-nav">
+            <button type="button" class="btn btn-linha" id="ficha-ant"><svg aria-hidden="true"><use href="#i-seta"/></svg>Anterior</button>
+            <a class="btn btn-solid" id="ficha-pagina" href="#">Página completa</a>
+            <button type="button" class="btn btn-linha" id="ficha-prox">Próximo<svg aria-hidden="true" class="vira"><use href="#i-seta"/></svg></button>
+        </div>
+    </dialog>
+
+    <script src="js/dados.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>
